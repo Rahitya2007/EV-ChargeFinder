@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EV ChargeFinder</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>⚡ EV ChargeFinder</h1>
+        <p>Find Smart. Charge Fast. Drive Green.</p>
+
+        <nav class="navbar">
+            <button onclick="showPage('home')">🏠 Home</button>
+            <button onclick="showPage('stations')">📍 Find Stations</button>
+            <button onclick="showPage('map')">🗺️ Map</button>
+            <button onclick="showPage('features')">⚙️ Features</button>
+            <button onclick="showPage('optimization')">📊 Demand Optimization</button>
+
+            <!-- NEW ANALYTICS DASHBOARD BUTTON -->
+            <button onclick="window.location.href='dashboard.html'">
+                📈 Analytics Dashboard
+            </button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- HOME PAGE -->
+        <section class="hero" id="home">
+            <h2>Find Your Nearest EV Charging Station</h2>
+
+            <p>
+                Discover nearby charging stations,
+                check availability and optimize your charging journey.
+            </p>
+
+            <button onclick="showPage('stations')">
+                Find Charging Stations
+            </button>
+        </section>
+
+
+        <!-- CHARGING STATIONS PAGE -->
+        <section class="station-section" id="stations">
+
+            <h2>Find Charging Stations</h2>
+            <p>Explore available EV charging stations near you.</p>
+
+            <input
+                type="text"
+                id="searchStation"
+                placeholder="Search by station name or location..."
+            >
+
+            <div class="station-container">
+
+                <div class="station-card">
+                    <h3>EV Station 1</h3>
+                    <p>📍 Gachibowli, Hyderabad</p>
+                    <p>⚡ Speed: 60 kW</p>
+                    <p>🔌 Available Points: 3</p>
+                    <p>💰 Cost: ₹15/kWh</p>
+                    <span class="available">Available</span>
+                </div>
+
+                <div class="station-card">
+                    <h3>EV Station 2</h3>
+                    <p>📍 Madhapur, Hyderabad</p>
+                    <p>⚡ Speed: 30 kW</p>
+                    <p>🔌 Available Points: 1</p>
+                    <p>💰 Cost: ₹13/kWh</p>
+                    <span class="available">Available</span>
+                </div>
+
+                <div class="station-card">
+                    <h3>EV Station 3</h3>
+                    <p>📍 Kukatpally, Hyderabad</p>
+                    <p>⚡ Speed: 50 kW</p>
+                    <p>🔌 Available Points: 0</p>
+                    <p>💰 Cost: ₹14/kWh</p>
+                    <span class="unavailable">Unavailable</span>
+                </div>
+
+                <div class="station-card">
+                    <h3>EV Station 4</h3>
+                    <p>📍 Hitech City, Hyderabad</p>
+                    <p>⚡ Speed: 60 kW</p>
+                    <p>🔌 Available Points: 2</p>
+                    <p>💰 Cost: ₹16/kWh</p>
+                    <span class="available">Available</span>
+                </div>
+
+                <div class="station-card">
+                    <h3>EV Station 5</h3>
+                    <p>📍 Kondapur, Hyderabad</p>
+                    <p>⚡ Speed: 30 kW</p>
+                    <p>🔌 Available Points: 0</p>
+                    <p>💰 Cost: ₹14/kWh</p>
+                    <span class="unavailable">Unavailable</span>
+                </div>
+
+                <div class="station-card">
+                    <h3>EV Station 6</h3>
+                    <p>📍 Miyapur, Hyderabad</p>
+                    <p>⚡ Speed: 50 kW</p>
+                    <p>🔌 Available Points: 4</p>
+                    <p>💰 Cost: ₹13/kWh</p>
+                    <span class="available">Available</span>
+                </div>
+
+                <div class="station-card">
+                    <h3>EV Station 7</h3>
+                    <p>📍 Banjara Hills, Hyderabad</p>
+                    <p>⚡ Speed: 40 kW</p>
+                    <p>🔌 Available Points: 2</p>
+                    <p>💰 Cost: ₹15/kWh</p>
+                    <span class="available">Available</span>
+                </div>
+
+                <div class="station-card">
+                    <h3>EV Station 8</h3>
+                    <p>📍 Jubilee Hills, Hyderabad</p>
+                    <p>⚡ Speed: 60 kW</p>
+                    <p>🔌 Available Points: 0</p>
+                    <p>💰 Cost: ₹17/kWh</p>
+                    <span class="unavailable">Unavailable</span>
+                </div>
+
+                <div class="station-card">
+                    <h3>EV Station 9</h3>
+                    <p>📍 Secunderabad, Hyderabad</p>
+                    <p>⚡ Speed: 30 kW</p>
+                    <p>🔌 Available Points: 3</p>
+                    <p>💰 Cost: ₹12/kWh</p>
+                    <span class="available">Available</span>
+                </div>
+
+                <div class="station-card">
+                    <h3>EV Station 10</h3>
+                    <p>📍 LB Nagar, Hyderabad</p>
+                    <p>⚡ Speed: 50 kW</p>
+                    <p>🔌 Available Points: 1</p>
+                    <p>💰 Cost: ₹14/kWh</p>
+                    <span class="available">Available</span>
+                </div>
+
+                <div class="station-card">
+                    <h3>EV Station 11</h3>
+                    <p>📍 Kukatpally, Hyderabad</p>
+                    <p>⚡ Speed: 30 kW</p>
+                    <p>🔌 Available Points: 2</p>
+                    <p>💰 Cost: ₹13/kWh</p>
+                    <span class="available">Available</span>
+                </div>
+
+                <div class="station-card">
+                    <h3>EV Station 12</h3>
+                    <p>📍 Uppal, Hyderabad</p>
+                    <p>⚡ Speed: 60 kW</p>
+                    <p>🔌 Available Points: 1</p>
+                    <p>💰 Cost: ₹15/kWh</p>
+                    <span class="available">Available</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- INTERACTIVE MAP PAGE -->
+        <section class="map-section" id="map">
+
+            <h2>🗺️ Interactive Charging Station Map</h2>
+
+            <p>
+                Explore EV charging station locations around Hyderabad.
+                Click on a marker to view station details.
+            </p>
+
+            <div id="chargingMap"></div>
+
+            <p class="map-note">
+                Note: These are sample project locations,
+                not verified live charging stations.
+            </p>
+
+        </section>
+
+
+        <!-- FEATURES PAGE -->
+        <section class="features" id="features">
+
+            <h2>Our Features</h2>
+
+            <div class="feature-container">
+
+                <div class="feature-card">
+                    <h3>📍 Station Locator</h3>
+                    <p>Find nearby EV charging stations.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>⚡ Live Availability</h3>
+                    <p>Check charging station availability.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>📊 Demand Optimization</h3>
+                    <p>Discover stations with lower demand.</p>
+                </div>
+
+                <div class="feature-card">
+                    <h3>💰 Cost Estimation</h3>
+                    <p>Compare estimated charging costs.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- DEMAND OPTIMIZATION PAGE -->
+        <section class="optimization-section" id="optimization">
+
+            <h2>⚡ Smart Demand Optimization</h2>
+
+            <p>
+                Find charging stations with lower demand
+                and avoid crowded locations.
+            </p>
+
+            <div class="optimization-container">
+
+                <div class="optimization-card">
+                    <h3>EV Station 1</h3>
+                    <p>📍 Gachibowli</p>
+                    <p>Demand Level:</p>
+                    <span class="high-demand">HIGH</span>
+                </div>
+
+                <div class="optimization-card">
+                    <h3>EV Station 2</h3>
+                    <p>📍 Madhapur</p>
+                    <p>Demand Level:</p>
+                    <span class="medium-demand">MEDIUM</span>
+                </div>
+
+                <div class="optimization-card">
+                    <h3>EV Station 3</h3>
+                    <p>📍 Kukatpally</p>
+                    <p>Demand Level:</p>
+                    <span class="low-demand">LOW</span>
+                </div>
+
+            </div>
+
+            <div class="recommendation">
+                <h3>⭐ Recommended Station</h3>
+                <h2>EV Station 3 – Kukatpally</h2>
+                <p>This station has the lowest sample demand.</p>
+            </div>
+
+
+            <!-- EV CHARGING COST CALCULATOR -->
+            <div class="calculator-section">
+
+                <h2>💰 EV Charging Cost Calculator</h2>
+
+                <p>Calculate your estimated EV charging cost.</p>
+
+                <div class="calculator-box">
+
+                    <label for="stationSelect">
+                        Select Charging Station:
+                    </label>
+
+                    <select id="stationSelect">
+                        <option value="15">EV Station 1 - Gachibowli (₹15/kWh)</option>
+                        <option value="13">EV Station 2 - Madhapur (₹13/kWh)</option>
+                        <option value="14">EV Station 3 - Kukatpally (₹14/kWh)</option>
+                        <option value="16">EV Station 4 - Hitech City (₹16/kWh)</option>
+                        <option value="14">EV Station 5 - Kondapur (₹14/kWh)</option>
+                        <option value="13">EV Station 6 - Miyapur (₹13/kWh)</option>
+                        <option value="15">EV Station 7 - Banjara Hills (₹15/kWh)</option>
+                        <option value="17">EV Station 8 - Jubilee Hills (₹17/kWh)</option>
+                        <option value="12">EV Station 9 - Secunderabad (₹12/kWh)</option>
+                        <option value="14">EV Station 10 - LB Nagar (₹14/kWh)</option>
+                        <option value="13">EV Station 11 - Kukatpally (₹13/kWh)</option>
+                        <option value="15">EV Station 12 - Uppal (₹15/kWh)</option>
+                    </select>
+
+                    <label for="units">
+                        Enter Charging Units (kWh):
+                    </label>
+
+                    <input
+                        type="number"
+                        id="units"
+                        placeholder="Example: 20"
+                        min="1"
+                        step="any"
+                    >
+
+                    <button type="button" onclick="calculateCost()">
+                        Calculate Cost
+                    </button>
+
+                    <div id="costResult"></div>
+
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 EV ChargeFinder | Smart & Sustainable Mobility</p>
+    </footer>
+
+
+    <!-- LEAFLET MAP JAVASCRIPT -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- YOUR EXISTING JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
